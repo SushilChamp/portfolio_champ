@@ -5,6 +5,28 @@
   overflow: hidden;
 }
 
+.blinking-link {
+  color: #ff5733;             /* Custom text color */
+  text-decoration: none;        /* Removes default underline */
+  font-weight: bold;            /* Makes text bold */
+  animation: blink 1s infinite; /* Runs the blink animation every 1 second */
+}
+
+/* Optional: Pause blinking and show underline when hovered */
+.blinking-link:hover {
+  animation-play-state: paused;
+  text-decoration: underline;
+}
+
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
 .btn-light, .btn-dark {
   display: inline-block;
   padding: 0.8rem 2rem;
