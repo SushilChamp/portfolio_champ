@@ -1,358 +1,691 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link
-        rel="stylesheet"
-        href="https://use.fontawesome.com/releases/v5.7.2/css/all.css"
-        integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr"
-        crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="res/main.css"/>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Dosis"/>
-    <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Roboto'>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script src="res/text.js"></script>
-    <title>Sushil Champ | Portfolio</title>
-    <link rel="shortcut icon" href="img/pf_icon_02.png" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sushil Chapai | Portfolio</title>
+  <meta name="description" content="Sushil Chapai is a PhD candidate at Florida Atlantic University working on shoulder and spine biomechanics, with five years in industry as a mechanical design engineer.">
+  <meta property="og:title" content="Sushil Chapai | Portfolio">
+  <meta property="og:description" content="Finite element analysis of joints and implants, backed by five years of mechanical design in industry.">
+  <meta property="og:image" content="https://www.sushilchapai.com.np/images/champ2.jpg">
+  <meta name="theme-color" content="#0a1228">
+  <link rel="icon" href="images/pf_icon_02.png" type="image/png">
+  <link rel="stylesheet" href="res/style_V3.css">
+  <script>
+    // Use the visitor's saved theme before anything is drawn
+    document.documentElement.classList.add('js');
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+  </script>
 </head>
 
 
-<body class="pf-light-grey">
+<body>
+<canvas class="mesh" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-
-
-<!-- header -->
-<header id = "header-home">
-    <div class="container">
-        <nav id="main-nav">
-            <h1><a href="https://scholar.google.com/citations?user=tPX_igYAAAAJ&hl=en" target="_parent" ><span class="material-icons" style="color: skyblue">school</span></a> Sushil Champ</h1>
-            <ul>
-                <li><a href="#header-home" class="current">Home</a></li>
-                <li><a href="#about-home">About</a></li>                   
-                <li><a href="#contact-home">Contact</a></li>
-            </ul>
-        </nav>
-        <div class="header-content">
-            <h1>Welcome to my <span class="txt-type" data-wait="3000" data-words='["portfolio site !!!"]'></span></h1>
-                <p class="lead"> I specialize in biomechanics engineering.</p>
-                <!-- <p class="lead"> I specialize as a Pressure-Vessel & Skid Structure Design Engineer.</p> -->
-                <a href="https://drive.google.com/file/d/1SqEpcIdBB2ARDdrJNoz3J75QeAEQPZis/view" target="_blank" class="btn-light">Download CV</a>
-        </div>
-    </div>
+<!-- ======================== HEADER AND MENU ======================== -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="#home">Sushil Chapai</a>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#conferences">Conferences</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-button" type="button" aria-label="Switch between dark and light theme"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
 </header>
 
+<main id="main">
 
-
-<!-- Page Container -->
-<div id="about-home" class="pf-content pf-margin-bottom border-box" style="max-width:1400px;">
-    <p style="font-size:10px">.</p>
-
-    <!-- The Grid -->
-    <div class="pf-row-padding">
-    
-        <!-- Left Column -->
-        <div class="pf-third col">
-            <div class="pf-white pf-text-grey pf-card">
-                <div class="pf-display-container">
-                    <img src="img/champ2.jpg" style="width:100%" alt="Avatar">
-                    <div class="pf-display-bottomleft pf-container pf-text-black"><p style="font-size: 24px;">Sushil Champ</p></div>
-                </div>
-
-                <div class="pf-container" style="margin-top: 12px;">
-                    <p><i class="fa fa-briefcase    fa-fw pf-margin-right pf-large pf-text-teal">   </i>Biomechanics Engineer</p>
-                    <p><i class="fa fa-home         fa-fw pf-margin-right pf-large pf-text-teal">   </i><a href = "https://maps.app.goo.gl/vjcTxXGTRzKnTTMp7">Boca Raton, FL 33486, USA</a></p>
-                    <p><i class="fa fa-envelope     fa-fw pf-margin-right pf-large pf-text-teal">   </i><a href="mailto:sushilchamp58@gmail.com">sushilchamp58@gmail.com</a></p>
-                    <!-- <p><i class="fa fa-phone        fa-fw pf-margin-right pf-large pf-text-teal">   </i><a href="tel:+9779860562314">9860562314</a></p> -->
-
-                    <hr class="pf-tb-margin-xx">
-                    <p class="pf-large"><b><i class="fa fa-asterisk fa-fw pf-margin-right pf-text-teal"></i>Skills</b></p>
-
-                    <p class="pf-font-12size">ASME BPVC.VIII.1 Expertise (COMPRESS, PV-Elite)</p>
-                    <div class="pf-light-grey pf-round-xlarge pf-small" style="margin-bottom: 4px;">
-                    <div class="pf-container pf-center pf-round-xlarge pf-teal" style="width:80%">85%</div>
-                    </div>
-
-                    <p class="pf-font-12size">Machine Design / Mechanism Development</p>
-                    <div class="pf-light-grey pf-round-xlarge pf-small" style="margin-bottom: 4px;">
-                    <div class="pf-container pf-center pf-round-xlarge pf-teal" style="width:70%">90%</div>
-                    </div>
-
-                    <p class="pf-font-12size">CAD 2D/3D (Solid-Works, Inventor, Ansys, AutoCAD)</p>
-                    <div class="pf-light-grey pf-round-xlarge pf-small" style="margin-bottom: 4px;">
-                    <div class="pf-container pf-center pf-round-xlarge pf-teal" style="width:90%">90%</div>
-                    </div>
-
-                    <p class="pf-font-12size">MS-Office Package (Word, Excel, Powerpoint)</p>
-                    <div class="pf-light-grey pf-round-xlarge pf-small" style="margin-bottom: 4px;">
-                    <div class="pf-container pf-center pf-round-xlarge pf-teal" style="width:85%">100%</div>
-                    </div>
-
-                    <p class="pf-font-12size">Python / Django / Machine Learning</p>
-                    <div class="pf-light-grey pf-round-xlarge pf-small" style="margin-bottom: 4px;">
-                    <div class="pf-container pf-center pf-round-xlarge pf-teal" style="width:25%">25%</div>
-                    </div>
-
-                    <p class="pf-font-12size">Java (Android Development)</p>
-                    <div class="pf-light-grey pf-round-xlarge pf-small" style="margin-bottom: 4px;">
-                    <div class="pf-container pf-center pf-round-xlarge pf-teal" style="width:15%">15%</div>
-                    </div>
-
-                    <hr class="pf-tb-margin-xx">
-                    <p class="pf-large pf-text-theme"><b><i class="fa fa-globe fa-fw pf-margin-right pf-text-teal"></i>Languages</b></p>
-                    
-                    
-                    <div class="pf-row-padding">
-
-                        <div class="pf-twothird">
-                            <p class="pf-font-12size">English</p>
-                        </div>
-                        <div class="pf-twothird">
-                            <p class="pf-font-12size">
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span></p>
-                        </div>
-
-                        <div class="pf-twothird">
-                            <p class="pf-font-12size">Nepali
-                            </p>
-                        </div>
-                        <div class="pf-twothird">
-                            <p class="pf-font-12size">
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span></p>
-                        </div>
-
-                        <div class="pf-twothird">
-                            <p class="pf-font-12size">Hindi</p>
-                        </div>
-                        <div class="pf-twothird">
-                            <p class="pf-font-12size">
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-checked"></span>
-                                <span class="fa fa-circle pf-unchecked"></span></p>
-                        </div>
-
-                    </div>
-
-
-                    <hr class="pf-tb-margin-xx">
-                    <p class="pf-large pf-text-theme"><b><i class="fa fa-book fa-fw pf-margin-right pf-text-teal"></i>Publications <a class="pf-text-teal" href="https://scholar.google.com/citations?user=tPX_igYAAAAJ&hl=en">(Google Scholar)</a></b></p>
-                    <div class="pf-row-padding">
-                        <br>
-                        <p class="pf-font-14size">Local stress analysis of tailing lugs in a vertical pressure vessel [<a class="pf-text-teal" href="https://doi.org/10.1016/j.ijpvp.2023.104945">https://doi.org/10.1016/j.ijpvp.2023.104945]</a></p>
-                        <br>
-                        <p class="pf-font-14size">Design, fabrication and testing of banana fibre extraction machine [<a class="pf-text-teal" href="https://doi.org/10.3126/jiee.v2i1.36668">https://doi.org/10.3126/jiee.v2i1.36668]</a></p>
-                        <br>
-                        <p class="pf-font-14size">A survey of comparison functions for Bernoulli-Euler beams in bending and vibrations in Galerkin method: 111 years later [<a class="pf-text-teal" href="https://doi.org/10.1016/j.mechrescom.2026.104716">https://doi.org/10.1016/j.mechrescom.2026.104716]</a></p>
-                        <br>
-                        <p class="pf-font-14size">In Silico Biomechanical Performance of Inlay vs. Onlay Glenoid Implants in Total Shoulder Arthroplasty: A Finite Element Study [<a class="pf-text-teal" href="https://doi.org/10.1016/j.jse.2026.06.033">https://doi.org/10.1016/j.jse.2026.06.033]</a></p>
-                    </div>
-
-
-                    <p style="font-size:12px">.</p>
-                </div>
-            </div>
-        </div>
-
-
-        <!-- Mid Column -->
-        <div class="pf-twothird col">
-            <div class="pf-container pf-card pf-white pf-margin-bottom">
-                <h2 class="pf-text-grey pf-padding-16"><i class="fa fa-suitcase fa-fw pf-margin-right pf-xxlarge pf-text-teal"></i>Work Experience</h2>
-                <div class="pf-container pf-top-margin-1">
-                    <h5><b>Graduate Assistant @ Florida Atlantic University</b></h5>
-                    <h6 class="pf-text-teal pf-left-margin-1"><i class="fa fa-calendar fa-fw pf-margin-right"></i>Jan 2024 - <span class="pf-tag pf-teal pf-round">Current</span></h6>
-                    <p class="pf-left-margin-1">
-                        I am currently employed in a <a class="pf-text-teal" href="https://www.fau.edu/engineering/ome/research/spine-biomechanics">Spine-Biomechanics Laboratory</a>, where I conduct research under the guidance of <a class="pf-text-teal" href="https://www.fau.edu/engineering/directory/faculty/tsai/">Dr. Chi Tay Tsai</a>. My current research focus revolves around studying the biomechanics of the human spine and shoulder joint.</p>
-                </div>
-                <hr class="pf-tb-margin-x">
-                <div class="pf-container pf-top-margin-1">
-                    <h5><b>Pressure Vessel Engineer @ Calcgen Solutions</b></h5>
-                    <h6 class="pf-text-teal pf-left-margin-1"><i class="fa fa-calendar fa-fw pf-margin-right"></i>Jan 2019 - Dec 2023</h6>
-                    <p class="pf-left-margin-1">I have an expertise in ASME Boiler and Pressure Vessel Code (VIII.1). I use Codeware-COMPRESS and Intergraph-PVElite as design tools and AutoCAD/Inventor for 2D drafting. I also have moderate expertise in design, modeling (SolidWorks) and drafting of skid structures.</p>
-                </div>
-                <hr class="pf-tb-margin-x">
-                <div class="pf-container pf-top-margin-1">
-                    <h5><b>Internship @ Kiran Shoe Manufacturers</b></h5>
-                    <h6 class="pf-text-teal pf-left-margin-1"><i class="fa fa-calendar fa-fw pf-margin-right"></i>Nov-Dec 2019</h6>
-                    <p class="pf-left-margin-1">I served as an intern in the position of Assistant Technical Manager for two months.</p>
-                </div>
-                <hr class="pf-tb-margin-x">
-                <div class="pf-container pf-top-margin-1">
-                    <h5><b>Crew Member @ Robotics and Automation Center</b></h5>
-                    <h6 class="pf-text-teal pf-left-margin-1"><i class="fa fa-calendar fa-fw pf-margin-right"></i>Jan 2015 - Dec 2017</h6>
-                    <p class="pf-left-margin-1">Served as a crew member of RAC (Robotics and Automation Center) for 3 years in Thapathali Campus. Performed design and fabrication of robotic-machines, mechanisms. Organizing and participation in robotics programs/events. One of our achievement was <a class="pf-text-teal" href="https://drive.google.com/file/d/1XnexVUm1ZTMTANxEdWMLqqaXubthqpAi/view?usp=sharing" target="_blank">featured</a> in the Kantipur daily.</p>
-                </div>
-                <hr class="pf-tb-margin-x">
-                <div class="pf-container pf-top-margin-1">
-                    <h5><b>Internship @ Tribhuvan International Airport</b></h5>
-                    <h6 class="pf-text-teal pf-left-margin-1"><i class="fa fa-calendar fa-fw pf-margin-right"></i>Sept-Dec 2017</h6>
-                    <p class="pf-left-margin-1">Performed a general aircraft maintainence (DHC-300, MA60, Y12E, Airbus 330, Boeing 757) and assisted in Certification of Airworthiness (CofA) maintenance of DHC-300 model aircraft.</p><br>
-                </div>
-            </div>
-        </div>
-
-
-        <!-- Right Column -->
-        <div class="pf-third col">
-            <div class="pf-container pf-card pf-white">
-                <h2 class="pf-text-grey pf-padding-16"><i class="fa fa-certificate fa-fw pf-margin-right pf-xxlarge pf-text-teal"></i>Education</h2>
-                <div class="pf-container pf-top-margin-1">
-                    <h5><b>Florida Atlantic University</b></h5>
-                    <h6 class="pf-text-teal pf-left-margin-1"><i class="fa fa-calendar fa-fw pf-margin-right"></i>Jan 2024 - <span class="pf-teal pf-round">Current</span> <!-- <span class="pf-tag pf-teal pf-round">Current</span> --> </h6>
-                    <p class="pf-left-margin-1">PhD Candidate, Mechanical Engineering</p>
-                </div>
-                <hr class="pf-tb-margin-x">
-                <div class="pf-container pf-top-margin-1">
-                    <h5><b>TU, IOE, Thapathali Campus</b></h5>
-                    <h6 class="pf-text-teal pf-left-margin-1"><i class="fa fa-calendar fa-fw pf-margin-right"></i>Aug 2020 - Sept 2022 <!-- <span class="pf-tag pf-teal pf-round">Current</span> --> </h6>
-                    <p class="pf-left-margin-1">Master of Science in Mechanical Design and Manufacturing</p>
-                </div>
-                <hr class="pf-tb-margin-x">
-                <div class="pf-container pf-top-margin-1">
-                    <h5><b>TU, IOE, Thapathali Campus</b></h5>
-                    <h6 class="pf-text-teal pf-left-margin-1"><i class="fa fa-calendar fa-fw pf-margin-right"></i>Nov 2014 - Aug 2018</h6>
-                    <p class="pf-left-margin-1">Bachelor in Mechanical Engineering</p>
-                </div>
-                <br>
-            </div>
-
-            <div class="pf-container pf-card pf-white" style="margin-top: 16px;">
-                <h2 class="pf-text-grey pf-padding-16"><i class="fa fa-gear fa-fw pf-margin-right pf-xxlarge pf-text-teal"></i>Projects</h2>
-                <p><span class="fa fa-wrench"></span>&emsp;Pressure Vessels (Calc / 3D / 2D / FEA)</p>
-                <p>&emsp;&emsp;(ASME BPVC Section-VIII, API-650 Tank)</p>
-                <p><span class="fa fa-wrench"></span>&emsp;Skid Structures (Calc / 3D / 2D / FEA)</p>
-                <p><span class="fa fa-wrench"></span>&emsp;P&ID, Obround flange (Design and Calc)</p>
-                <p><span class="fa fa-wrench"></span>&emsp;Web App (Vessel Express, FlangeCalc)</p>
-                <p><span class="fa fa-wrench"></span>&emsp;Banana Fibre Extraction Machine</p>
-                <p><span class="fa fa-wrench"></span>&emsp;AVL (stability analysis, ANKA-UAV)</p>
-                <p><span class="fa fa-wrench"></span>&emsp;<a class="pf-text-teal" href="https://drive.google.com/file/d/1XnexVUm1ZTMTANxEdWMLqqaXubthqpAi/view?usp=sharing" target="_blank">Winner of IOE ROBOCON 2018</a></p>
-                <p><span class="fa fa-wrench"></span>&emsp;IRC (Techfest 2016-17, IIT Mumbai)</p>
-                <p><span class="fa fa-wrench"></span>&emsp;Inauguration robot (IOE, THA)</p>
-                <p><span class="fa fa-wrench"></span>&emsp;UGV prototype (wireless control)</p>
-                <p><span class="fa"></span>&emsp;</p>
-                <p><span class="fa fa-wrench"></span>&emsp;Play Online Nepali <a rel="noopener noreferrer" class="blinking-link pf-text-teal" href="res/Dalmaara_V3.html" target="_blank" style="font-weight: bold;">Dalmaara</a> Game</p>
-                <br>
-            </div>
-
-        </div>
-
+<!-- ============================= HOME ============================== -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="hero-hi"><img src="images/champ2.jpg" width="842" height="992" alt=""> Hi, I&rsquo;m</p>
+      <h1>Sushil Chapai</h1>
+      <p class="hero-typed">I work on <span class="typed" data-words="shoulder biomechanics|spine biomechanics|joint implant design|finite element analysis|mechanical design">shoulder and spine biomechanics</span></p>
+      <p class="hero-lead">PhD candidate at Florida Atlantic University. <br> I model how joints and implants carry load, and I bring five years of mechanical design in industry to biomechanics.</p>
+      <div class="hero-actions">
+        <a class="button" href="#research">See my research</a>
+        <a class="button is-quiet" href="https://drive.google.com/file/d/1SqEpcIdBB2ARDdrJNoz3J75QeAEQPZis/view" target="_blank">Open my CV</a>
+      </div>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/sushil-champ" target="_blank" class="is-linkedin" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+        <li><a href="https://scholar.google.com/citations?user=tPX_igYAAAAJ&amp;hl=en" target="_blank" class="is-scholar" aria-label="Google Scholar" title="Google Scholar"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg></a></li>
+        <li><a href="https://orcid.org/0000-0003-4220-1604" target="_blank" class="is-orcid" aria-label="ORCID" title="ORCID"><svg class="icon" aria-hidden="true"><use href="#i-orcid"/></svg></a></li>
+        <li><a href="https://github.com/sushilchamp" target="_blank" class="is-github" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@sushilchamp" target="_blank" class="is-youtube" aria-label="YouTube" title="YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+        <li><a href="mailto:sushilchamp58@gmail.com" class="is-email" aria-label="Email" title="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+      </ul>
     </div>
-</div>
-
-
-<!-- contact me -->
-<section id="contact-home" class="text-center py-3">
-    <div class="container">
-        <h2 class="section-title">Contact Me</h2>
-        <div class="bottom-line"></div>
-        <p class="lead">Here is how you can reach me</p>
-
-        <form target="_blank" action="https://formsubmit.co/sushilc.calcgen@gmail.com" method="POST" data-netlify="true" data-netlify-recaptcha="true">
-            <div class="text-fields">
-                <input
-                type="text"
-                class="text-input name-input"
-                placeholder="Name"
-                name="name"
-                />
-                <input
-                type="text"
-                class="text-input subject-input"
-                placeholder="Subject"
-                name="subject"
-                />
-                <input
-                type="email"
-                class="text-input email-input"
-                placeholder="Email Address"
-                name="email"
-                />
-                <input
-                type="text"
-                class="text-input phone-input"
-                placeholder="Phone Number"
-                name="phone"
-                />
-                <textarea
-                class="text-input message-input"
-                placeholder="Enter Message"
-                name="message"
-                ></textarea>
-
-                <div class="py-1">
-                <div data-netlify-recaptcha="true"></div>
-                </div>
-            </div>
-
-            <div class="container">
-                <div class="g-recaptcha left-button" data-sitekey="6LcykEcjAAAAAEv-5DSiU7Q-8ZWRfKj_6hHdIlpg"></div>
-                <div class="right-button"> <button type="submit" class="btn-dark">Submit</button> </div>
-            </div>
-        </form>
+    <div class="spine-stage">
+      <canvas class="spine-hero" role="img" aria-label="Turning 3D drawing of a spine with the discs coloured by load"></canvas>
+      <button class="view-360" type="button" aria-label="Interactive 360 degree view of the spine. Press to spin it, or use the left and right arrow keys."><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg><span><strong>360&deg; view</strong> Drag to turn</span></button>
     </div>
-</section>
-  
-  
-<!-- Section B: Contact Info -->
-<section id="contact-b" class="py-3 bg-main">
-    <div class="container">
-        <div class="contact-info">
-            <div>
-                <i class="fas fa-envelope fa-2x"></i>
-                <h3>Email</h3>
-                <p><a style="text-decoration: none; color: white;" href = "mailto:sushilchamp58@gmail.com">sushilchamp58@gmail.com</a></p>
-            </div>
-
-            <!-- <div>
-                <i class="fas fa-phone fa-2x"></i>
-                <h3>Phone</h3>
-                <p><a style="text-decoration: none; color: white;" href="tel:+9779860562314">9860562314</a></p>
-            </div> -->
-
-            <div>
-                <i class="fas fa-home fa-2x"></i>
-                <h3>Address</h3>
-                <p><a style="text-decoration: none; color: white;" href = "https://maps.app.goo.gl/vjcTxXGTRzKnTTMp7">Boca Raton, FL, USA</a></p>
-            </div>
-        </div>
-    </div>
+  </div>
 </section>
 
+<!-- ============================= ABOUT ============================= -->
+<section class="section wrap about" id="about">
+  <div class="portrait reveal"><img src="images/champ2.jpg" width="842" height="992" loading="lazy" alt="Sushil Chapai"></div>
+  <div class="reveal">
+    <h2>About me</h2>
+    <p class="lead">I am a mechanical engineer who moved from pressure vessels to the human body. The question is the same: where does the load go, and what fails first?</p>
+    <p>At FAU&rsquo;s <a href="https://www.fau.edu/engineering/ome/research/spine-biomechanics" target="_blank">Spine-Biomechanics Laboratory</a> I build finite element models of joints and use them to evaluate the biomechanical performance of various implant designs. Before that I designed vessels and structures that had to meet code, get built and pass review. I am used to checking a model until someone else can rely on it.</p>
+    <dl class="stats">
+      <div><dt>peer-reviewed journal papers</dt><dd data-count="4">4</dd></div>
+      <div><dt>years as a design engineer in industry</dt><dd data-count="5">5</dd></div>
+      <div><dt>conference abstracts presented, with two more coming</dt><dd data-count="3">3</dd></div>
+    </dl>
+  </div>
+</section>
 
-<!-- footer  -->
-<footer id="main-footer">
-    <div class="footer-content container">
-        <p>Champ &copy; <script>document.write(new Date().getFullYear())</script></p>
-        <div class="social">
-            <a href="https://scholar.google.com/citations?user=tPX_igYAAAAJ&hl=en" class="link scholar" target="_parent"><span class="fab material-icons">school</span></a>
-            <a href="https://www.linkedin.com/in/sushil-champ" class="link linkedin" target="_parent"><span class="fab fa-linkedin"></span></a>
-            <a href="https://facebook.com/sushil.champ58" class="link facebook" target="_parent"><span class="fab fa-facebook-square"></span></a>
-            <a href="https://twitter.com/sushil_champ58" class="link twitter" target="_parent"><span class="fab fa-twitter"></span></a>
-            <a href="https://www.instagram.com/sushil.champ" class="link instagram" target="_parent"><span class="fab fa-instagram"></span></a>
-            <a href="https://www.youtube.com/@sushilchamp" class="link youtube" target="_parent"><span class="fab fa-youtube"></span></a>
-            <a href="https://github.com/sushilchamp" class="link github" target="_parent"><span class="fab fa-github"></span></a>
-        </div>
-        </div>
+<!-- =========================== RESEARCH ============================ -->
+<section class="section wrap" id="research">
+  <h2>Research</h2>
+  <p class="section-intro">I study how the shoulder and the spine carry load, and how implants alter it. <br> <span class="highlight" style="font-weight: bold;">Try the two models below.</span> Both run live in your browser.</p>
+
+  <!-- Shoulder. Settings for the model are at the top of js/shoulder-model.js -->
+  <article class="topic">
+    <div class="topic-text reveal">
+      <h3>Shoulder</h3>
+      <p class="lead">Why do some socket implants loosen less often than others?</p>
+      <p>Loosening of the socket implant is one of the most common reasons a total shoulder replacement fails. We built a 3D finite element model to compare two designs. An inlay sits flush with the bone, and an onlay sits on top of it.</p>
+      <p>The inlay shared contact load with the bone around it, while the onlay carried the load alone. The inlay components saw lower loads and stresses, which may explain why they loosen less.</p>
+      <p class="citation">Journal of Shoulder and Elbow Surgery, 36(1), 168&ndash;179, January 2027. With Utpal Dhar, Derek Papp, Chi-Tay Tsai and Anthony Miniaci.</p>
+      <a class="button" href="https://doi.org/10.1016/j.jse.2026.06.033" target="_blank">Read the paper</a>
     </div>
+    <div class="demo shoulder-demo card reveal">
+      <canvas aria-hidden="true"></canvas>
+      <div class="demo-panel">
+        <p class="model-readout" aria-live="polite">Drag the humeral head to tilt the load.</p>
+        <div class="model-controls">
+          <fieldset>
+            <legend>Socket implant</legend>
+            <label class="choice"><input type="radio" name="implant" value="inlay" checked><span>Inlay</span></label>
+            <label class="choice"><input type="radio" name="implant" value="onlay"><span>Onlay</span></label>
+          </fieldset>
+          <label class="range">Load direction
+            <input id="model-tilt" type="range" min="-22" max="22" step="0.5" value="9">
+          </label>
+          <label class="range">Load
+            <input id="model-load" type="range" min="50" max="800" step="10" value="540">
+          </label>
+        </div>
+        <div class="legend"><span>0</span><span class="legend-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>4+ MPa, von Mises stress</span></div>
+        <p class="model-note">Drag the humeral head to tilt the load. Simplified 2D model for illustration. My published results use a 3D model.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Spine. Settings for the model are at the top of js/spine-model.js -->
+  <article class="topic is-flipped">
+    <div class="topic-text reveal">
+      <h3>Spine</h3>
+      <p class="lead">How does load move through the discs when the back bends?</p>
+      <p>My current research also covers the spine. Our laboratory builds spine models from CT and MRI scans, and uses finite element analysis to study implants and the bone around them.</p>
+      <p>I work on modeling the lumbar spine (Collaboration with <a href="https://www.fortissimospine.com/" target="_blank">Fortissimo Spine</a>), focusing on how the Calibrated Screw Technique (CAST) influences the index and adjacent vertebrae, and how it impacts the overall biomechanics of the spine.</p>
+      <a class="button is-quiet" href="https://www.fau.edu/engineering/ome/research/spine-biomechanics" target="_blank">Visit the laboratory</a> 
+      <a class="button is-quiet" href="https://www.fortissimospine.com/" target="_blank">Learn more about CAST</a>
+    </div>
+    <div class="demo spine-demo card reveal">
+      <div class="spine-stage">
+        <canvas class="spine-segment" role="img" aria-label="3D drawing of two vertebrae with a disc between them, coloured by stress"></canvas>
+        <button class="view-360" type="button" aria-label="Interactive 360 degree view of the spine segment. Press to spin it, or use the left and right arrow keys."><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg><span><strong>360&deg; view</strong> Drag to turn</span></button>
+      </div>
+      <div class="demo-panel">
+        <p class="model-readout" aria-live="polite">Drag to turn the segment.</p>
+        <div class="model-controls">
+          <label class="range">Bend back or forward
+            <input id="spine-bend" type="range" min="-7.5" max="7.5" step="0.1" value="5">
+          </label>
+          <label class="range">Compression
+            <input id="spine-load" type="range" min="0" max="1000" step="10" value="500">
+          </label>
+        </div>
+        <div class="legend"><span>0</span><span class="legend-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>2+ MPa, compression</span></div>
+        <p class="model-note">Drag to turn it. Disc stress from simple beam theory on a schematic segment, for illustration.</p>
+      </div>
+    </div>
+  </article>
+
+  <h3 class="subhead">How I build a joint model</h3>
+  <ol class="pipeline reveal">
+    <li><svg class="icon" aria-hidden="true"><use href="#i-xray"/></svg><h4>Scan to bone</h4><p>Turn medical scans into bone geometry in Mimics.</p></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg><h4>Surface to mesh</h4><p>Clean the surfaces and prepare the mesh in 3-matic.</p></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-gears"/></svg><h4>Place the implant</h4><p>Model the implant in SolidWorks and fit it to the bone.</p></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg><h4>Solve and compare</h4><p>Run nonlinear contact with muscle elements in Ansys.</p></li>
+  </ol>
+
+  <p class="interests">My wider interests are machine learning for biomechanics, 3D printing and fracture mechanics.</p>
+</section>
+
+<!-- ========================= PUBLICATIONS ========================== -->
+<section class="section wrap" id="publications">
+  <h2>Publications</h2>
+  <p class="section-intro">Peer-reviewed journal papers. Open one for a short summary, the link and the citation.</p>
+  <div class="papers">
+
+    <!-- TO ADD A PAPER: copy one whole <details> block and change the text.
+         The <pre> part is what "Copy BibTeX" copies. It is not shown on the page. -->
+    <details class="paper">
+      <summary>
+        <span class="paper-year">2027</span>
+        <span class="paper-title">In silico biomechanical performance of inlay vs. onlay glenoid implants in total shoulder arthroplasty: a finite element study</span>
+        <span class="paper-venue">Journal of Shoulder and Elbow Surgery</span>
+      </summary>
+      <div class="paper-body">
+        <p class="paper-authors">Sushil Chapai, Utpal Dhar, Derek Francis Papp, Chi-Tay Tsai, Anthony Miniaci</p>
+        <p>A 3D model comparing contact loads and stresses in two socket implant designs. The inlay shared load with the surrounding bone. The onlay did not.</p>
+        <div class="paper-links">
+          <a href="https://doi.org/10.1016/j.jse.2026.06.033" target="_blank">Read at the journal</a>
+          <button class="text-button copy-citation" type="button">Copy BibTeX</button>
+        </div>
+      </div>
+      <pre>
+@article{chapai2027inlay,
+  title   = {In silico biomechanical performance of inlay vs. onlay glenoid implants in total shoulder arthroplasty: a finite element study},
+  author  = {Chapai, Sushil and Dhar, Utpal and Papp, Derek Francis and Tsai, Chi-Tay and Miniaci, Anthony},
+  journal = {Journal of Shoulder and Elbow Surgery},
+  volume  = {36}, number = {1}, pages = {168--179}, year = {2027},
+  doi     = {10.1016/j.jse.2026.06.033}
+}</pre>
+    </details>
+
+    <details class="paper">
+      <summary>
+        <span class="paper-year">2026</span>
+        <span class="paper-title">A survey of comparison functions for Bernoulli-Euler beams in bending and vibrations in Galerkin method: 111 years later</span>
+        <span class="paper-venue">Mechanics Research Communications</span>
+      </summary>
+      <div class="paper-body">
+        <p class="paper-authors">Isaac Elishakoff, Janak Kumar Tharu, Sushil Chapai, Lassin&eacute; Keita, Madhav Kandel</p>
+        <p>A review of the trial functions used to approximate beam bending and vibration, more than a century after Galerkin&rsquo;s 1915 paper.</p>
+        <div class="paper-links">
+          <a href="https://doi.org/10.1016/j.mechrescom.2026.104716" target="_blank">Read at the journal</a>
+          <button class="text-button copy-citation" type="button">Copy BibTeX</button>
+        </div>
+      </div>
+      <pre>
+@article{elishakoff2026survey,
+  title   = {A survey of comparison functions for Bernoulli-Euler beams in bending and vibrations in Galerkin method: 111 years later},
+  author  = {Elishakoff, Isaac and Tharu, Janak Kumar and Chapai, Sushil and Keita, Lassin{\'e} and Kandel, Madhav},
+  journal = {Mechanics Research Communications},
+  volume  = {154}, pages = {104716}, year = {2026},
+  doi     = {10.1016/j.mechrescom.2026.104716}
+}</pre>
+    </details>
+
+    <details class="paper">
+      <summary>
+        <span class="paper-year">2023</span>
+        <span class="paper-title">Local stress analysis of tailing lugs in a vertical pressure vessel</span>
+        <span class="paper-venue">International Journal of Pressure Vessels and Piping</span>
+      </summary>
+      <div class="paper-body">
+        <p class="paper-authors">Sushil Chapai</p>
+        <p>How to size the lug that steadies a vessel as it is lifted upright. The WRC-537 hand method gave higher stresses than finite element analysis, and paired lugs help where a single lug is not enough.</p>
+        <div class="paper-links">
+          <a href="https://doi.org/10.1016/j.ijpvp.2023.104945" target="_blank">Read at the journal</a>
+          <button class="text-button copy-citation" type="button">Copy BibTeX</button>
+        </div>
+      </div>
+      <pre>
+@article{chapai2023tailing,
+  title   = {Local stress analysis of tailing lugs in a vertical pressure vessel},
+  author  = {Chapai, Sushil},
+  journal = {International Journal of Pressure Vessels and Piping},
+  volume  = {203}, pages = {104945}, year = {2023},
+  doi     = {10.1016/j.ijpvp.2023.104945}
+}</pre>
+    </details>
+
+    <details class="paper">
+      <summary>
+        <span class="paper-year">2019</span>
+        <span class="paper-title">Design, fabrication and testing of banana fibre extraction machine</span>
+        <span class="paper-venue">Journal of Innovations in Engineering Education</span>
+      </summary>
+      <div class="paper-body">
+        <p class="paper-authors">Sachin Poudel, Sushil Chapai, Raj Kumar Subedi, Tark Raj Giri, Sunil Adhikari</p>
+        <p>A machine that turns discarded banana stems into usable fibre, with rollers and a decorticator in one unit.</p>
+        <div class="paper-links">
+          <a href="https://doi.org/10.3126/jiee.v2i1.36668" target="_blank">Read at the journal</a>
+          <button class="text-button copy-citation" type="button">Copy BibTeX</button>
+        </div>
+      </div>
+      <pre>
+@article{poudel2019banana,
+  title   = {Design, fabrication and testing of banana fibre extraction machine},
+  author  = {Poudel, Sachin and Chapai, Sushil and Subedi, Raj Kumar and Giri, Tark Raj and Adhikari, Sunil},
+  journal = {Journal of Innovations in Engineering Education},
+  volume  = {2}, number = {1}, pages = {165--173}, year = {2019},
+  doi     = {10.3126/jiee.v2i1.36668}
+}</pre>
+    </details>
+
+  </div>
+
+  <p class="interests">I have also peer reviewed for the journal Clinical Biomechanics.</p>
+</section>
+
+<!-- ========================== CONFERENCES ========================== -->
+<section class="section wrap" id="conferences">
+  <h2>Conferences</h2>
+  <p class="section-intro">Abstracts I have presented, and where I am presenting next.</p>
+
+    <!-- The numbers on these buttons are counted for you. -->
+    <div class="filter" role="group" aria-label="Filter conferences">
+      <button type="button" data-filter="all" aria-pressed="true">All <span class="count"></span></button>
+      <button type="button" data-filter="upcoming" aria-pressed="false">Upcoming <span class="count"></span></button>
+      <button type="button" data-filter="presented" aria-pressed="false">Presented <span class="count"></span></button>
+    </div>
+
+    <ul class="talks">
+
+      <!-- TO ADD A CONFERENCE: copy one whole <li class="talk"> block.
+           After you present, change data-status="upcoming" to data-status="presented".
+           The label and the counts update by themselves. -->
+
+      <li class="talk" data-status="upcoming">
+        <span class="talk-status"></span>
+        <div class="talk-main">
+          <h3>Biomechanical Effects of CAST Versus Cement-Only Augmentation: A Three-Level Finite Element Analysis</h3>
+          <p>This study investigates the biomechanical effects of CAST versus cement-only augmentation using a three-level finite element analysis.</p>
+        </div>
+        <p class="talk-where"><strong>ASSR 2027</strong> San Francisco, USA, February 2027</p>
+      </li>
+
+      <li class="talk" data-status="upcoming">
+        <span class="talk-status"></span>
+        <div class="talk-main">
+          <h3>Multilevel Load Redistribution Following Vertebral Augmentation: Effects of CAST and Adjacent-Level Cement Augmentation in a Three-Level Finite Element Model</h3>
+          <p>This study examines how load is redistributed following vertebral augmentation, comparing the effects of CAST and adjacent-level cement augmentation in a three-level finite element model.</p>
+        </div>
+        <p class="talk-where"><strong>ASSR 2027</strong> San Francisco, USA, February 2027</p>
+      </li>
+
+      <li class="talk" data-status="presented">
+        <span class="talk-status"></span>
+        <div class="talk-main">
+          <h3>Biomechanics Assessment of Perforation by Inset Glenoid Component on Glenoid Bone-Component Interface Using Finite Element Method</h3>
+          <p>This study evaluates the biomechanical impact of perforation by an inset glenoid component on the glenoid bone-component interface using finite element analysis. The findings provide insights into the mechanical stability and potential failure mechanisms.</p>
+          <!-- Optional link to the abstract, poster or slides:
+          <p><a href="files/poster-name.pdf">See the poster</a></p> -->
+        </div>
+        <p class="talk-where"><strong>16th ICSES</strong> Vancouver, Canada, September 2026</p>
+      </li>
+
+      <li class="talk" data-status="presented">
+        <span class="talk-status"></span>
+        <div class="talk-main">
+          <h3>In Silico Biomechanical Study of Inlay Glenoid With Spherical and Non-Spherical Humeral Components in Total Shoulder Arthroplasty</h3>
+          <p>This study investigates the biomechanical behavior of inlay glenoid components with spherical and non-spherical humeral components in total shoulder arthroplasty using finite element analysis. The results provide insights into the mechanical performance and potential failure mechanisms.</p>
+        </div>
+        <p class="talk-where"><strong>16th ICSES</strong> Vancouver, Canada, September 2026</p>
+      </li>
+
+      <li class="talk" data-status="presented">
+        <span class="talk-status"></span>
+        <div class="talk-main">
+          <h3>Using 3D Finite Element Modeling to Compare Biomechanical Loading of Inlay vs. Onlay Glenoid Implants in Total Shoulder Arthroplasty</h3>
+          <p>This study compares the biomechanical loading of inlay versus onlay glenoid implants in total shoulder arthroplasty using 3D finite element modeling. The findings highlight differences in stress distribution and potential implications for implant stability.</p>
+        </div>
+        <p class="talk-where"><strong>16th ICSES</strong> Vancouver, Canada, September 2026</p>
+      </li>
+
+    </ul>
+</section>
+
+<!-- ========================== EXPERIENCE =========================== -->
+<section class="section wrap" id="experience">
+  <h2>Experience</h2>
+  <p class="section-intro">From the shop floor and the design office to the research laboratory.</p>
+
+  <!-- TO ADD A JOB: copy one whole <li class="job reveal"> block. They switch sides by themselves. -->
+  <ol class="timeline">
+      <li class="job reveal">
+        <span class="job-dot"><svg class="icon" aria-hidden="true"><use href="#i-bone"/></svg></span>
+        <article class="card">
+          <p class="job-when">2024 to now</p>
+          <h3>Graduate research assistant</h3>
+          <p class="job-org">Spine-Biomechanics Laboratory, Florida Atlantic University<span>Boca Raton, USA</span></p>
+          <ul class="bullets">
+            <li>Build finite element models of the shoulder joint from the bone up, using Mimics, 3-matic, SolidWorks and Ansys</li>
+            <li>Compare implants for total shoulder arthroplasty with <strong>nonlinear contact analysis</strong> and muscle elements</li>
+            <li>First author of a study in the <strong>Journal of Shoulder and Elbow Surgery</strong>, with four co-authors</li>
+            <li>Work with <a href="https://www.fau.edu/engineering/directory/faculty/tsai/" target="_blank">Dr. Chi-Tay Tsai</a></li>
+          </ul>
+          <ul class="tags"><li>Shoulder</li><li>Spine</li><li>Ansys</li><li>Mimics</li></ul>
+        </article>
+      </li>
+      <li class="job reveal">
+        <span class="job-dot"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span>
+        <article class="card">
+          <p class="job-when">2019 to 2023</p>
+          <h3>Mechanical design engineer</h3>
+          <p class="job-org">Calcgen<span>Nepal</span></p>
+          <ul class="bullets">
+            <li>Designed and checked pressure vessels to <strong>ASME Section VIII, Divisions 1 and 2</strong></li>
+            <li>Ran finite element analysis on nozzles, attachments and openings outside the scope of the code</li>
+            <li><strong>Led the mechanical design team</strong> and reviewed fabrication drawings and P&amp;IDs</li>
+            <li>Delivered work on projects for Shell, Pfizer, VME Process and Chevron</li>
+          </ul>
+          <ul class="tags"><li>ASME VIII</li><li>FEA</li><li>COMPRESS</li><li>Team lead</li></ul>
+        </article>
+      </li>
+      <li class="job reveal">
+        <span class="job-dot"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>
+        <article class="card">
+          <p class="job-when">2018</p>
+          <h3>Assistant technical manager, intern</h3>
+          <p class="job-org">Kiran Shoe Manufacturers<span>Nepal</span></p>
+          <ul class="bullets">
+            <li>Supported breakdown analysis, machine maintenance and an energy audit</li>
+          </ul>
+          <ul class="tags"><li>Maintenance</li><li>Energy audit</li></ul>
+        </article>
+      </li>
+      <li class="job reveal">
+        <span class="job-dot"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
+        <article class="card">
+          <p class="job-when">2017</p>
+          <h3>Aircraft maintenance intern</h3>
+          <p class="job-org">Tribhuvan International Airport<span>Kathmandu, Nepal</span></p>
+          <ul class="bullets">
+            <li>Assisted general maintenance on DHC-300, MA60, Y12E, Airbus 330 and Boeing 757 aircraft</li>
+            <li>Helped with certificate of airworthiness maintenance</li>
+          </ul>
+          <ul class="tags"><li>Aerospace</li><li>Maintenance</li></ul>
+        </article>
+      </li>
+      <li class="job reveal">
+        <span class="job-dot"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg></span>
+        <article class="card">
+          <p class="job-when">2015 to 2018</p>
+          <h3>Crew member</h3>
+          <p class="job-org">Robotics and Automation Center, Thapathali Campus<span>Kathmandu, Nepal</span></p>
+          <ul class="bullets">
+            <li>Designed and built ground vehicles, grippers and lifting mechanisms</li>
+            <li><strong>Won IOE Robocon 2018</strong> and competed at Techfest, IIT Bombay</li>
+          </ul>
+          <ul class="tags"><li>Robotics</li><li>Fabrication</li></ul>
+        </article>
+      </li>
+  </ol>
+</section>
+
+<!-- =========================== PROJECTS ============================ -->
+<section class="section wrap" id="projects">
+  <h2>Projects</h2>
+  <p class="section-intro">Design work I have taken from calculation to drawing, and often to a working machine.</p>
+
+  <!-- TO USE YOUR OWN PHOTO: put it in the images folder and change src="..."
+       to its file name, for example src="images/robocon-team.jpg".
+       Then rewrite alt="..." to say what the photo shows.
+       The text inside <template> is what the "More detail" pop-up shows. -->
+  <div class="projects">
+
+    <article class="project card reveal">
+      <div class="project-picture"><img src="images/pressure-vessel.svg" width="800" height="500" loading="lazy" alt="Drawing of a pressure vessel being lifted upright by a crane, with a tailing lug at its base"><span class="badge">Pressure equipment</span></div>
+      <div class="project-text">
+        <h3>Pressure vessels and tailing lugs</h3>
+        <p class="project-sub">Calcgen, 2019 to 2023</p>
+        <p>Vessels designed to ASME Section VIII, and a study of the lug that steadies a vessel as it is lifted upright.</p>
+        <ul class="tags"><li>ASME VIII</li><li>Ansys</li><li>COMPRESS</li></ul>
+        <button class="button is-quiet open-project" type="button" aria-label="More about Pressure vessels and tailing lugs">More detail</button>
+      </div>
+      <!-- Shown in the pop-up -->
+      <template>
+        <ul class="bullets">
+          <li>Design and calculation of pressure vessels to ASME Section VIII, Divisions 1 and 2, and tanks to API 650</li>
+          <li>Finite element analysis of nozzles under external loads, rectangular openings, obround flanges and half-pipe jackets</li>
+          <li>Published a comparison of the WRC-537 hand method with finite element analysis for tailing lugs. WRC-537 gave higher stresses, and paired lugs helped where one lug was not enough</li>
+        </ul>
+        <p><a href="https://doi.org/10.1016/j.ijpvp.2023.104945" target="_blank">Read the paper</a></p>
+      </template>
+    </article>
+
+    <article class="project card reveal">
+      <div class="project-picture"><img src="images/skid-structure.svg" width="800" height="500" loading="lazy" alt="Drawing of an offshore skid frame carrying a horizontal vessel, a vertical vessel and pipework"><span class="badge">Structures</span></div>
+      <div class="project-text">
+        <h3>Offshore skid structures</h3>
+        <p class="project-sub">Calcgen, 2019 to 2023</p>
+        <p>Frames that carry vessels and pipework as one unit, designed to be lifted and shipped offshore.</p>
+        <ul class="tags"><li>SolidWorks</li><li>Structural FEA</li></ul>
+        <button class="button is-quiet open-project" type="button" aria-label="More about Offshore skid structures">More detail</button>
+      </div>
+      <!-- Shown in the pop-up -->
+      <template>
+        <ul class="bullets">
+          <li>Design, analysis and drafting of offshore skid structures</li>
+          <li>Stability analysis of the complete unit</li>
+          <li>3D models in SolidWorks and fabrication drawings in AutoCAD</li>
+        </ul>
+      </template>
+    </article>
+
+    <article class="project card reveal">
+      <div class="project-picture"><img src="images/flange-tools.svg" width="800" height="500" loading="lazy" alt="Dimensioned drawing of an obround flange with its bolt holes"><span class="badge">Web apps</span></div>
+      <div class="project-text">
+        <h3>Vessel Express and FlangeCalc</h3>
+        <p class="project-sub">Calcgen</p>
+        <p>Browser tools that let engineers run routine vessel, flange, pipe and beam calculations.</p>
+        <ul class="tags"><li>Web tools</li><li>ASME VIII</li><li>Flanges</li></ul>
+        <button class="button is-quiet open-project" type="button" aria-label="More about Vessel Express and FlangeCalc">More detail</button>
+      </div>
+      <!-- Shown in the pop-up -->
+      <template>
+        <ul class="bullets">
+          <li>Helped develop Vessel Express, a web app for pressure vessel design</li>
+          <li>Contributed to a flange calculator, a pipe chart and a beam calculator</li>
+        </ul>
+      </template>
+    </article>
+
+    <article class="project card reveal">
+      <div class="project-picture"><img src="images/banana-fibre.svg" width="800" height="500" loading="lazy" alt="Drawing of a banana stem passing through rollers and a toothed drum and coming out as fibre"><span class="badge">Machine design</span></div>
+      <div class="project-text">
+        <h3>Banana fibre extraction machine</h3>
+        <p class="project-sub">Aabiskar Fellowship 2018</p>
+        <p>A machine that strips discarded banana stems into usable fibre, about 54 kg a day.</p>
+        <ul class="tags"><li>Fabrication</li><li>Testing</li><li>Published</li></ul>
+        <button class="button is-quiet open-project" type="button" aria-label="More about Banana fibre extraction machine">More detail</button>
+      </div>
+      <!-- Shown in the pop-up -->
+      <template>
+        <ul class="bullets">
+          <li>Designed, built and tested by a team of five</li>
+          <li>Combines rollers and a decorticator in one machine</li>
+          <li>Operating cost of about NRS 11 per kg of fibre</li>
+          <li>Part funded by the Aabiskar Fellowship 2018</li>
+        </ul>
+        <p><a href="https://doi.org/10.3126/jiee.v2i1.36668" target="_blank">Read the paper</a></p>
+      </template>
+    </article>
+
+    <article class="project card reveal">
+      <div class="project-picture"><img src="images/robocon.svg" width="800" height="500" loading="lazy" alt="Drawing of a small wheeled robot blowing dust off a tilted solar panel"><span class="badge">Robotics</span></div>
+      <div class="project-text">
+        <h3>Winner, IOE Robocon 2018</h3>
+        <p class="project-sub">Robotics and Automation Center</p>
+        <p>Robots that reach a solar panel and clean it. Our team won against eight other campuses.</p>
+        <ul class="tags"><li>Automation</li><li>Mechanisms</li></ul>
+        <button class="button is-quiet open-project" type="button" aria-label="More about Winner, IOE Robocon 2018">More detail</button>
+      </div>
+      <!-- Shown in the pop-up -->
+      <template>
+        <ul class="bullets">
+          <li>Teams from nine engineering campuses took part</li>
+          <li>One of the two robots had to run on its own</li>
+          <li>Covered by Kantipur daily</li>
+        </ul>
+        <p><a href="https://drive.google.com/file/d/1XnexVUm1ZTMTANxEdWMLqqaXubthqpAi/view" target="_blank">See the newspaper feature (in Nepali)</a></p>
+      </template>
+    </article>
+
+    <article class="project card reveal">
+      <div class="project-picture"><img src="images/uav-stability.svg" width="800" height="500" loading="lazy" alt="Top view of a small aircraft with its wing divided into panels coloured by lift"><span class="badge">Aerospace</span></div>
+      <div class="project-text">
+        <h3>UAV stability analysis</h3>
+        <p class="project-sub">ANKA UAV</p>
+        <p>Stability analysis of an unmanned aircraft with the vortex lattice code AVL.</p>
+        <ul class="tags"><li>AVL</li><li>Aerodynamics</li></ul>
+        <button class="button is-quiet open-project" type="button" aria-label="More about UAV stability analysis">More detail</button>
+      </div>
+      <!-- Shown in the pop-up -->
+      <template>
+        <ul class="bullets">
+          <li>Modelled the ANKA UAV in AVL, a vortex lattice code</li>
+          <li>Used the model to study the stability of the aircraft</li>
+        </ul>
+      </template>
+    </article>
+
+  </div>
+</section>
+
+<!-- ======================= SKILLS AND EDUCATION ==================== -->
+<section class="section wrap" id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="card reveal"><h3><svg class="icon" aria-hidden="true"><use href="#i-bone"/></svg>Biomechanics</h3><ul class="chips"><li>Shoulder and spine modelling</li><li>Implant comparison</li><li>Mimics</li><li>3-matic</li><li>Muscle elements</li></ul></div>
+    <div class="card reveal"><h3><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg>Simulation</h3><ul class="chips"><li>Ansys Workbench</li><li>Nonlinear FEA</li><li>Contact analysis</li><li>AVL</li></ul></div>
+    <div class="card reveal"><h3><svg class="icon" aria-hidden="true"><use href="#i-gears"/></svg>Mechanical design</h3><ul class="chips"><li>SolidWorks</li><li>Inventor</li><li>AutoCAD</li><li>Machine design</li><li>Fabrication drawings</li></ul></div>
+    <div class="card reveal"><h3><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>Codes and pressure equipment</h3><ul class="chips"><li>ASME Section VIII, Div. 1 and 2</li><li>API 650</li><li>COMPRESS</li><li>PV Elite</li><li>AMETank</li></ul></div>
+    <div class="card reveal"><h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Programming</h3><ul class="chips"><li>Python</li><li>MATLAB</li><li>Maple</li><li>Java</li><li>HTML and CSS</li><li>LaTeX</li></ul></div>
+    <div class="card reveal"><h3><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Working with people</h3><ul class="chips"><li>Team lead</li><li>Design review</li><li>Technical reports</li><li>English, Nepali, Hindi</li></ul></div>
+  </div>
+
+  <h3 class="subhead" id="education">Education</h3>
+  <div class="schools">
+    <article class="card reveal"><p class="job-when">2024 to now</p><h4>PhD candidate, Mechanical Engineering</h4><p>Florida Atlantic University, USA</p></article>
+    <article class="card reveal"><p class="job-when">2020 to 2022</p><h4>MSc, Mechanical Design and Manufacturing</h4><p>Institute of Engineering, Tribhuvan University, Nepal</p></article>
+    <article class="card reveal"><p class="job-when">2014 to 2018</p><h4>Bachelor in Mechanical Engineering</h4><p>Institute of Engineering, Tribhuvan University, Nepal</p></article>
+  </div>
+  <p class="interests">Registered engineer with the Nepal Engineering Council. Certified in Responsible Conduct of Research (CITI Program).</p>
+</section>
+
+<!-- ============================ CONTACT ============================
+     To receive messages: paste your free Web3Forms key at the top of js/main.js. -->
+<section class="section wrap" id="contact">
+  <div class="contact card reveal">
+    <div>
+      <h2>Contact</h2>
+      <p class="lead">Hiring, collaborating, or working on a joint or implant problem? Write to me.</p>
+      <div class="contact-email">
+        <a href="mailto:sushilchamp58@gmail.com">sushilchamp58@gmail.com</a>
+        <button class="text-button copy-email" type="button">Copy address</button>
+      </div>
+      <p>Boca Raton, Florida, USA</p>
+      <a class="button is-quiet" href="https://drive.google.com/file/d/1SqEpcIdBB2ARDdrJNoz3J75QeAEQPZis/view" target="_blank">Open my CV</a>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/sushil-champ" target="_blank" class="is-linkedin" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+        <li><a href="https://scholar.google.com/citations?user=tPX_igYAAAAJ&amp;hl=en" target="_blank" class="is-scholar" aria-label="Google Scholar" title="Google Scholar"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg></a></li>
+        <li><a href="https://orcid.org/0000-0003-4220-1604" target="_blank" class="is-orcid" aria-label="ORCID" title="ORCID"><svg class="icon" aria-hidden="true"><use href="#i-orcid"/></svg></a></li>
+        <li><a href="https://github.com/sushilchamp" target="_blank" class="is-github" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@sushilchamp" target="_blank" class="is-youtube" aria-label="YouTube" title="YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+        <li><a href="mailto:sushilchamp58@gmail.com" class="is-email" aria-label="Email" title="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+      </ul>
+    </div>
+
+    <form class="contact-form" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required data-missing="Enter your name." aria-describedby="name-error">
+        <span class="field-error" id="name-error" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required data-missing="Enter your email so I can reply." aria-describedby="email-error">
+        <span class="field-error" id="email-error" aria-live="polite"></span>
+      </div>
+      <div class="field is-full">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required data-missing="Write a message first." aria-describedby="message-error"></textarea>
+        <span class="field-error" id="message-error" aria-live="polite"></span>
+      </div>
+      <!-- Hidden box that only spam bots fill in -->
+      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+      <div class="form-foot">
+        <button class="button" type="submit">Send message</button>
+        <p class="form-status" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============================ FOOTER ============================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span class="year">2026</span> Sushil Chapai</p>
+    <ul class="social">
+      <li><a class="is-game" href="https://www.sushilchapai.com.np/res/Dalmaara_V3.html" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Play Dalmaara, an online Nepali game</a></li>
+      <li><a class="is-facebook" href="https://facebook.com/sushil.champ58" target="_blank" aria-label="Facebook" title="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+      <li><a class="is-x" href="https://twitter.com/sushil_champ58" target="_blank" aria-label="X" title="X"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+      <li><a class="is-instagram" href="https://www.instagram.com/sushil.champ" target="_blank" aria-label="Instagram" title="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+    </ul>
+  </div>
 </footer>
 
+<a class="to-top" href="#home" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
 
+<!-- Project pop-up, filled in by js/main.js -->
+<dialog class="viewer" aria-labelledby="viewer-title">
+  <img src="images/favicon.svg" alt="">
+  <div class="viewer-text">
+    <h2 id="viewer-title"></h2>
+    <p class="project-sub"></p>
+    <div class="viewer-more"></div>
+    <form method="dialog"><button class="button">Close</button></form>
+  </div>
+</dialog>
+
+<!-- Icons (Font Awesome Free, CC BY 4.0). Use one with <svg class="icon"><use href="#i-mail"/></svg> -->
+<svg hidden>
+  <symbol id="i-linkedin" viewBox="0 0 448 512"><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 512 512"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 512 512"><path d="M390.9 298.5s0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64-.1 82.5-66.9 149.4-149.4 149.4S106.7 445.1 106.7 362.7c0-22.9 5.2-44.6 14.4-64 1.7-3.6 3.6-7.2 5.6-10.7 4.4-7.6 9.4-14.7 15-21.3 27.4-32.6 68.5-53.3 114.4-53.3 33.6 0 64.6 11.1 89.6 29.9 9.1 6.9 17.4 14.7 24.8 23.5 5.6 6.6 10.6 13.8 15 21.3 2 3.4 3.8 7 5.5 10.5l-.1-.1zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4l-94.7-77 256-202.7 256 202.7-94.7 77.1 0-.1z"/></symbol>
+  <symbol id="i-orcid" viewBox="0 0 512 512"><path d="M294.7 188.2l-45.9 0 0 153.8 47.5 0c67.6 0 83.1-51.3 83.1-76.9 0-41.6-26.5-76.9-84.7-76.9zM256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM175.2 368.8l-29.8 0 0-207.5 29.8 0 0 207.5zM160.3 98.5a19.6 19.6 0 1 1 0 39.2 19.6 19.6 0 1 1 0-39.2zM300 369l-81 0 0-207.7 80.6 0c76.7 0 110.4 54.8 110.4 103.9 0 53.3-41.7 103.9-110 103.9z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 576 512"><path d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 320 512"><path d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 448 512"><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
+  <symbol id="i-game" viewBox="0 0 640 512"><path d="M448 64c106 0 192 86 192 192S554 448 448 448l-256 0C86 448 0 362 0 256S86 64 192 64l256 0zM192 176c-13.3 0-24 10.7-24 24l0 32-32 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l32 0 0 32c0 13.3 10.7 24 24 24s24-10.7 24-24l0-32 32 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-32 0 0-32c0-13.3-10.7-24-24-24zm240 96a32 32 0 1 0 0 64 32 32 0 1 0 0-64zm64-96a32 32 0 1 0 0 64 32 32 0 1 0 0-64z"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 48 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5.6C8.6 7 3 10.200 3 14c0 5 9.400 9 21 9 1.700 0 3.400-.1 5-.25M31 5.600C39.400 7 45 10.200 45 14c0 3.200-3.800 6-9.500 7.600"/><path d="M24.500 17.500l5 5.200-5 4.300"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 512 512"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 512 512"><circle cx="256" cy="256" r="112"/><rect x="230" y="16" width="52" height="92" rx="26" transform="rotate(0 256 256)"/><rect x="230" y="16" width="52" height="92" rx="26" transform="rotate(45 256 256)"/><rect x="230" y="16" width="52" height="92" rx="26" transform="rotate(90 256 256)"/><rect x="230" y="16" width="52" height="92" rx="26" transform="rotate(135 256 256)"/><rect x="230" y="16" width="52" height="92" rx="26" transform="rotate(180 256 256)"/><rect x="230" y="16" width="52" height="92" rx="26" transform="rotate(225 256 256)"/><rect x="230" y="16" width="52" height="92" rx="26" transform="rotate(270 256 256)"/><rect x="230" y="16" width="52" height="92" rx="26" transform="rotate(315 256 256)"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 512 512"><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 384 512"><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol>
+  <symbol id="i-bone" viewBox="0 0 640 512"><path d="M197.4 160c-3.9 0-7.2-2.8-8.1-6.6-10.2-42.1-48.1-73.4-93.3-73.4-53 0-96 43-96 96 0 29.1 12.9 55.1 33.3 72.7 4.3 3.7 4.3 10.8 0 14.5-20.4 17.6-33.3 43.7-33.3 72.7 0 53 43 96 96 96 45.2 0 83.1-31.3 93.3-73.4 .9-3.8 4.2-6.6 8.1-6.6l245.1 0c3.9 0 7.2 2.8 8.1 6.6 10.2 42.1 48.1 73.4 93.3 73.4 53 0 96-43 96-96 0-29.1-12.9-55.1-33.3-72.7-4.3-3.7-4.3-10.8 0-14.5 20.4-17.6 33.3-43.7 33.3-72.7 0-53-43-96-96-96-45.2 0-83.1 31.3-93.3 73.4-.9 3.8-4.2 6.6-8.1 6.6l-245.1 0z"/></symbol>
+  <symbol id="i-gears" viewBox="0 0 640 512"><path d="M415.9 210.5c12.2-3.3 25 2.5 30.5 13.8L465 261.9c10.3 1.4 20.4 4.2 29.9 8.1l35-23.3c10.5-7 24.4-5.6 33.3 3.3l19.2 19.2c8.9 8.9 10.3 22.9 3.3 33.3l-23.3 34.9c1.9 4.7 3.6 9.6 5 14.7 1.4 5.1 2.3 10.1 3 15.2l37.7 18.6c11.3 5.6 17.1 18.4 13.8 30.5l-7 26.2c-3.3 12.1-14.6 20.3-27.2 19.5l-42-2.7c-6.3 8.1-13.6 15.6-21.9 22l2.7 41.9c.8 12.6-7.4 24-19.5 27.2l-26.2 7c-12.2 3.3-24.9-2.5-30.5-13.8l-18.6-37.6c-10.3-1.4-20.4-4.2-29.9-8.1l-35 23.3c-10.5 7-24.4 5.6-33.3-3.3l-19.2-19.2c-8.9-8.9-10.3-22.8-3.3-33.3l23.3-35c-1.9-4.7-3.6-9.6-5-14.7s-2.3-10.2-3-15.2l-37.7-18.6c-11.3-5.6-17-18.4-13.8-30.5l7-26.2c3.3-12.1 14.6-20.3 27.2-19.5l41.9 2.7c6.3-8.1 13.6-15.6 21.9-22l-2.7-41.8c-.8-12.6 7.4-24 19.5-27.2l26.2-7zM448.4 340a44 44 0 1 0 .1 88 44 44 0 1 0 -.1-88zM224.9-45.5l26.2 7c12.1 3.3 20.3 14.7 19.5 27.2l-2.7 41.8c8.3 6.4 15.6 13.8 21.9 22l42-2.7c12.5-.8 23.9 7.4 27.2 19.5l7 26.2c3.2 12.1-2.5 24.9-13.8 30.5l-37.7 18.6c-.7 5.1-1.7 10.2-3 15.2s-3.1 10-5 14.7l23.3 35c7 10.5 5.6 24.4-3.3 33.3L307.3 262c-8.9 8.9-22.8 10.3-33.3 3.3L239 242c-9.5 3.9-19.6 6.7-29.9 8.1l-18.6 37.6c-5.6 11.3-18.4 17-30.5 13.8l-26.2-7c-12.2-3.3-20.3-14.7-19.5-27.2l2.7-41.9c-8.3-6.4-15.6-13.8-21.9-22l-42 2.7c-12.5 .8-23.9-7.4-27.2-19.5l-7-26.2c-3.2-12.1 2.5-24.9 13.8-30.5l37.7-18.6c.7-5.1 1.7-10.1 3-15.2 1.4-5.1 3-10 5-14.7L55.1 46.5c-7-10.5-5.6-24.4 3.3-33.3L77.6-6c8.9-8.9 22.8-10.3 33.3-3.3l35 23.3c9.5-3.9 19.6-6.7 29.9-8.1l18.6-37.6c5.6-11.3 18.3-17 30.5-13.8zM192.4 84a44 44 0 1 0 0 88 44 44 0 1 0 0-88z"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 512 512"><path d="M224.3-2.5c19.8-11.4 44.2-11.4 64 0L464.2 99c19.8 11.4 32 32.6 32 55.4l0 203c0 22.9-12.2 44-32 55.4L288.3 514.5c-19.8 11.4-44.2 11.4-64 0L48.5 413c-19.8-11.4-32-32.6-32-55.4l0-203c0-22.9 12.2-44 32-55.4L224.3-2.5zm207.8 360l0-166.1-143.8 83 0 166.1 143.8-83z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 576 512"><path d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 448 512"><path d="M288 0L128 0C110.3 0 96 14.3 96 32s14.3 32 32 32L128 215.5 7.5 426.3C2.6 435 0 444.7 0 454.7 0 486.4 25.6 512 57.3 512l333.4 0c31.6 0 57.3-25.6 57.3-57.3 0-10-2.6-19.8-7.5-28.4L320 215.5 320 64c17.7 0 32-14.3 32-32S337.7 0 320 0L288 0zM192 215.5l0-151.5 64 0 0 151.5c0 11.1 2.9 22.1 8.4 31.8l41.6 72.7-164 0 41.6-72.7c5.5-9.7 8.4-20.6 8.4-31.8z"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 640 512"><path d="M352 0c0-17.7-14.3-32-32-32S288-17.7 288 0l0 64-96 0c-53 0-96 43-96 96l0 224c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-224c0-53-43-96-96-96l-96 0 0-64zM160 368c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zm120 0c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zm120 0c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zM224 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm144 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM64 224c0-17.7-14.3-32-32-32S0 206.3 0 224l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96zm544-32c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32z"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 576 512"><path d="M520 200c30.9 0 56 25.1 56 56s-25.1 56-56 56l-127.3 0-159.2 173.6c-6.1 6.6-14.6 10.4-23.6 10.4l-43.7 0c-10.9 0-18.6-10.7-15.2-21.1l54.3-162.9-99.7 0-52.8 66c-3 3.8-7.6 6-12.5 6l-19.8 0c-10.4 0-18-9.8-15.5-19.9L32 256 5 147.9C2.4 137.8 10.1 128 20.5 128l19.8 0c4.9 0 9.5 2.2 12.5 6l52.8 66 99.7 0-54.3-162.9C147.6 26.7 155.3 16 166.2 16l43.7 0c9 0 17.5 3.8 23.6 10.4L392.7 200 520 200z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 576 512"><path d="M70.8-6.7c5.4-5.4 13.8-6.2 20.2-2L209.9 70.5c8.9 5.9 14.2 15.9 14.2 26.6l0 49.6 90.8 90.8c33.3-15 73.9-8.9 101.2 18.5L542.2 382.1c18.7 18.7 18.7 49.1 0 67.9l-60.1 60.1c-18.7 18.7-49.1 18.7-67.9 0L288.1 384c-27.4-27.4-33.5-67.9-18.5-101.2l-90.8-90.8-49.6 0c-10.7 0-20.7-5.3-26.6-14.2L23.4 58.9c-4.2-6.3-3.4-14.8 2-20.2L70.8-6.7zm145 303.5c-6.3 36.9 2.3 75.9 26.2 107.2l-94.9 95c-28.1 28.1-73.7 28.1-101.8 0s-28.1-73.7 0-101.8l135.4-135.5 35.2 35.1zM384.1 0c20.1 0 39.4 3.7 57.1 10.5 10 3.8 11.8 16.5 4.3 24.1L388.8 91.3c-3 3-4.7 7.1-4.7 11.3l0 41.4c0 8.8 7.2 16 16 16l41.4 0c4.2 0 8.3-1.7 11.3-4.7l56.7-56.7c7.6-7.5 20.3-5.7 24.1 4.3 6.8 17.7 10.5 37 10.5 57.1 0 43.2-17.2 82.3-45 111.1l-49.1-49.1c-33.1-33-78.5-45.7-121.1-38.4l-56.8-56.8 0-29.7-.2-5c-.8-12.4-4.4-24.3-10.5-34.9 29.4-35 73.4-57.2 122.7-57.3z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 512 512"><path d="M0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM256 416c35.3 0 64-28.7 64-64 0-16.2-6-31.1-16-42.3l69.5-138.9c5.9-11.9 1.1-26.3-10.7-32.2s-26.3-1.1-32.2 10.7L261.1 288.2c-1.7-.1-3.4-.2-5.1-.2-35.3 0-64 28.7-64 64s28.7 64 64 64zM176 144a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM96 288a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm352-32a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 640 512"><path d="M320 16a104 104 0 1 1 0 208 104 104 0 1 1 0-208zM96 88a72 72 0 1 1 0 144 72 72 0 1 1 0-144zM0 416c0-70.7 57.3-128 128-128 12.8 0 25.2 1.9 36.9 5.4-32.9 36.8-52.9 85.4-52.9 138.6l0 16c0 11.4 2.4 22.2 6.7 32L32 480c-17.7 0-32-14.3-32-32l0-32zm521.3 64c4.3-9.8 6.7-20.6 6.7-32l0-16c0-53.2-20-101.8-52.9-138.6 11.7-3.5 24.1-5.4 36.9-5.4 70.7 0 128 57.3 128 128l0 32c0 17.7-14.3 32-32 32l-86.7 0zM472 160a72 72 0 1 1 144 0 72 72 0 1 1 -144 0zM160 432c0-88.4 71.6-160 160-160s160 71.6 160 160l0 16c0 17.7-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32l0-16z"/></symbol>
+  <symbol id="i-xray" viewBox="0 0 512 512"><path d="M0 64C0 46.3 14.3 32 32 32l448 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l0 320c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32L32 96C14.3 96 0 81.7 0 64zm280 56c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 16-64 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l64 0 0 48-80 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l80 0 0 48-64 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l64 0 0 16c0 13.3 10.7 24 24 24s24-10.7 24-24l0-16 64 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-64 0 0-48 80 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-80 0 0-48 64 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-64 0 0-16z"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 576 512"><path d="M48 195.8l209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1C309 34.1 298.6 32 288 32s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160L0 456c0 13.3 10.7 24 24 24s24-10.7 24-24l0-260.2zm48 71.7L96 384c0 53 86 96 192 96s192-43 192-96l0-116.6-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></symbol>
+</svg>
+
+<script src="js/mesh-background.js"></script>
+<script src="js/spine-model.js"></script>
+<script src="js/shoulder-model.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
