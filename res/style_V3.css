@@ -152,6 +152,7 @@ button { cursor: pointer; }
 .hero-typed { margin-top: 1.4rem; font-size: clamp(1.15rem, 2.1vw, 1.625rem); font-weight: 600; line-height: 1.4; min-height: 1.4em; max-width: none; }
 .typed { color: var(--accent); }
 .typed-live::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -0.15em; background: currentColor; animation: blink 1s steps(2) infinite; }
+.blinking-link {color: green; text-decoration: none; font-weight: bold; animation: blink 1s infinite;}
 @keyframes blink { 50% { opacity: 0; } }
 .hero-lead { margin-top: 1rem; font-size: 1.125rem; color: var(--muted); max-width: 46ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }

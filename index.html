@@ -13,8 +13,7 @@
   <link rel="stylesheet" href="res/style_V3.css">
   <script>
     // Use the visitor's saved theme before anything is drawn
-    document.documentElement.classList.add('js');
-    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+    document.documentElement.classList.add('js'); try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
   </script>
 </head>
 
@@ -94,7 +93,7 @@
 <!-- =========================== RESEARCH ============================ -->
 <section class="section wrap" id="research">
   <h2>Research</h2>
-  <p class="section-intro">I study how the shoulder and the spine carry load, and how implants alter it. <br> <span class="highlight" style="font-weight: bold;">Try the two models below.</span> Both run live in your browser.</p>
+  <p class="section-intro">I study how the shoulder and the spine carry load, and how implants alter it. <br> Try the<span class="highlight blinking-link" style="font-weight: bold;"> shoulder and spine models</span> below. Both run live in your browser.</p>
 
   <!-- Shoulder. Settings for the model are at the top of js/shoulder-model.js -->
   <article class="topic">
@@ -186,7 +185,7 @@
         <span class="paper-venue">Journal of Shoulder and Elbow Surgery</span>
       </summary>
       <div class="paper-body">
-        <p class="paper-authors">Sushil Chapai, Utpal Dhar, Derek Francis Papp, Chi-Tay Tsai, Anthony Miniaci</p>
+        <p class="paper-authors"><span style="font-weight: bold;">Sushil Chapai</span>, Utpal Dhar, Derek Francis Papp, Chi-Tay Tsai, Anthony Miniaci</p>
         <p>A 3D model comparing contact loads and stresses in two socket implant designs. The inlay shared load with the surrounding bone. The onlay did not.</p>
         <div class="paper-links">
           <a href="https://doi.org/10.1016/j.jse.2026.06.033" target="_blank">Read at the journal</a>
@@ -210,7 +209,7 @@
         <span class="paper-venue">Mechanics Research Communications</span>
       </summary>
       <div class="paper-body">
-        <p class="paper-authors">Isaac Elishakoff, Janak Kumar Tharu, Sushil Chapai, Lassin&eacute; Keita, Madhav Kandel</p>
+        <p class="paper-authors">Isaac Elishakoff, Janak Kumar Tharu, <span style="font-weight: bold;">Sushil Chapai</span>, Lassin&eacute; Keita, Madhav Kandel</p>
         <p>A review of the trial functions used to approximate beam bending and vibration, more than a century after Galerkin&rsquo;s 1915 paper.</p>
         <div class="paper-links">
           <a href="https://doi.org/10.1016/j.mechrescom.2026.104716" target="_blank">Read at the journal</a>
@@ -234,7 +233,7 @@
         <span class="paper-venue">International Journal of Pressure Vessels and Piping</span>
       </summary>
       <div class="paper-body">
-        <p class="paper-authors">Sushil Chapai</p>
+        <p class="paper-authors"><span style="font-weight: bold;">Sushil Chapai</span></p>
         <p>How to size the lug that steadies a vessel as it is lifted upright. The WRC-537 hand method gave higher stresses than finite element analysis, and paired lugs help where a single lug is not enough.</p>
         <div class="paper-links">
           <a href="https://doi.org/10.1016/j.ijpvp.2023.104945" target="_blank">Read at the journal</a>
@@ -258,7 +257,7 @@
         <span class="paper-venue">Journal of Innovations in Engineering Education</span>
       </summary>
       <div class="paper-body">
-        <p class="paper-authors">Sachin Poudel, Sushil Chapai, Raj Kumar Subedi, Tark Raj Giri, Sunil Adhikari</p>
+        <p class="paper-authors">Sachin Poudel, <span style="font-weight: bold;">Sushil Chapai</span>, Raj Kumar Subedi, Tark Raj Giri, Sunil Adhikari</p>
         <p>A machine that turns discarded banana stems into usable fibre, with rollers and a decorticator in one unit.</p>
         <div class="paper-links">
           <a href="https://doi.org/10.3126/jiee.v2i1.36668" target="_blank">Read at the journal</a>
@@ -277,7 +276,7 @@
 
   </div>
 
-  <p class="interests">I have also peer reviewed for the journal Clinical Biomechanics.</p>
+  <p class="interests">I have also peer reviewed for the following journals: Clinical Biomechanics; Computer Methods in Biomechanics and Biomedical Engineering.</p>
 </section>
 
 <!-- ========================== CONFERENCES ========================== -->
@@ -630,9 +629,9 @@
 <!-- ============================ FOOTER ============================= -->
 <footer class="site-footer">
   <div class="wrap">
-    <p>&copy; <span class="year">2026</span> Sushil Chapai</p>
+    <p>&copy; <span class="year"><script>document.write(new Date().getFullYear())</script></span> Sushil Chapai</p>
     <ul class="social">
-      <li><a class="is-game" href="https://www.sushilchapai.com.np/res/Dalmaara_V3.html" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Play Dalmaara, an online Nepali game</a></li>
+      <li><a class="is-game" href="res/Dalmaara_V5.html" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Play Dalmaara, an online Nepali game</a></li>
       <li><a class="is-facebook" href="https://facebook.com/sushil.champ58" target="_blank" aria-label="Facebook" title="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
       <li><a class="is-x" href="https://twitter.com/sushil_champ58" target="_blank" aria-label="X" title="X"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a></li>
       <li><a class="is-instagram" href="https://www.instagram.com/sushil.champ" target="_blank" aria-label="Instagram" title="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
